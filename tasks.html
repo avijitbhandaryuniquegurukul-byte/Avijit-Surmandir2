@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>কাজের তালিকা | AVIJIT SURMANDIR</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif !important; }
+        body { background-color: #120705; color: #f5e6d3; padding: 25px 4%; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: #1f0c08; border: 1px solid #d4af37; border-radius: 12px; padding: 25px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.4); padding-bottom: 15px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        h1 { color: #ffd700; font-size: 1.55rem; }
+        .header-btns { display: flex; gap: 10px; }
+        .btn-gold { background: linear-gradient(45deg, #b8860b, #ffd700); color: #1a0906; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; }
+        .btn-reset { background: transparent; border: 1px solid #8d6e63; color: #d7bfa8; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+        .progress-bar-container { background: #120705; border-radius: 20px; height: 26px; margin-bottom: 20px; border: 1px solid #6d4c41; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #128c7e, #25d366); width: 0%; transition: width 0.4s ease; text-align: center; font-size: 0.9rem; font-weight: 700; color: #fff; line-height: 24px; }
+        .add-task-box { display: flex; gap: 10px; margin-bottom: 22px; background: #28100b; padding: 14px; border-radius: 8px; flex-wrap: wrap; }
+        .add-task-box select, .add-task-box input { padding: 10px; border-radius: 6px; border: 1px solid #6d4c41; background: #120705; color: #fff; font-size: 1rem; }
+        .add-task-box input { flex: 1; min-width: 200px; }
+        .phase { margin-bottom: 22px; background: #28100b; padding: 18px; border-radius: 8px; border-left: 4px solid #ffd700; }
+        .phase h2 { color: #ffd700; font-size: 1.2rem; margin-bottom: 12px; }
+        .task-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px; margin-bottom: 8px; background: rgba(18, 7, 5, 0.6); border-radius: 6px; }
+        .task-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; }
+        .task-left input[type="checkbox"] { width: 20px; height: 20px; margin-top: 4px; accent-color: #25d366; cursor: pointer; }
+        .task-text { font-size: 1rem; word-break: break-word; flex: 1; }
+        .task-row.completed .task-text { text-decoration: line-through; color: #8d6e63; }
+        .task-actions { display: flex; gap: 6px; }
+        .action-btn { background: #3e2723; color: #f5e6d3; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+        .action-btn.edit:hover { background: #b8860b; color: #000; }
+        .action-btn.delete:hover { background: #d32f2f; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📋 ওয়েবসাইট ও ব্যবসার কাজের তালিকা</h1>
+        <div class="header-btns">
+            <button class="btn-reset" onclick="resetTasks()">রিসেট</button>
+            <a href="index.html" class="btn-gold">← মূল ওয়েবসাইট</a>
+        </div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-fill" id="progressBar">0% সম্পন্ন</div>
+    </div>
+
+    <form class="add-task-box" onsubmit="addNewTask(event)">
+        <select id="taskCategory">
+            <option value="ধাপ ১: ওয়েবসাইট ও সোশ্যাল সেটআপ">ধাপ ১: ওয়েবসাইট ও সোশ্যাল</option>
+            <option value="ধাপ ২: ফ্রি হোস্টিং ও লাইভ করা">ধাপ ২: হোস্টিং ও লাইভ</option>
+            <option value="ধাপ ৩: ডেলিভারি ও ব্যবসার কাজ">ধাপ ৩: ডেলিভারি ও ব্যবসা</option>
+        </select>
+        <input type="text" id="newTaskInput" placeholder="নতুন কোনো কাজ বা নোট লিখুন..." required>
+        <button type="submit" class="btn-gold">+ যোগ করুন</button>
+    </form>
+
+    <div id="taskContainer"></div>
+</div>
+
+<script>
+    const defaultTasks = [
+        { id: 1, category: "ধাপ ১: ওয়েবসাইট ও সোশ্যাল সেটআপ", text: "১. banner.jpg ছবিটি এবং ৪টি কোড ফাইল (index.html, style.css, script.js, tasks.html) স্পেক এডিটরে সেভ করা।", done: false },
+        { id: 2, category: "ধাপ ১: ওয়েবসাইট ও সোশ্যাল সেটআপ", text: "২. Instagram পেজ তৈরি করে script.js ফাইলে লিংক বসানো (Facebook ও WhatsApp ইতিমধ্যেই যুক্ত আছে)।", done: false },
+        { id: 3, category: "ধাপ ২: ফ্রি হোস্টিং ও লাইভ করা", text: "৩. GitHub-এ ৫টি ফাইল আপলোড করা এবং Vercel-এ কানেক্ট করে ফ্রি লাইভ লিংক নেওয়া।", done: false },
+        { id: 4, category: "ধাপ ৩: ডেলিভারি ও ব্যবসার কাজ", text: "৪. প্রতিটি যন্ত্র বাজানোর ৩০ সেকেন্ডের সাউন্ড ডেমো ভিডিও ফোনে সেভ রাখা।", done: false },
+        { id: 5, category: "ধাপ ৩: ডেলিভারি ও ব্যবসার কাজ", text: "৫. সারা ভারতে ডেলিভারির জন্য Shiprocket বা Delhivery-তে অ্যাকাউন্ট খোলা এবং GST নেওয়া।", done: false }
+    ];
+
+    let tasks = JSON.parse(localStorage.getItem("avijitSurmandirTasksFinal")) || defaultTasks;
+
+    function saveAndRender() {
+        localStorage.setItem("avijitSurmandirTasksFinal", JSON.stringify(tasks));
+        renderTasks();
+    }
+
+    function renderTasks() {
+        const container = document.getElementById("taskContainer");
+        container.innerHTML = "";
+        const categories = ["ধাপ ১: ওয়েবসাইট ও সোশ্যাল সেটআপ", "ধাপ ২: ফ্রি হোস্টিং ও লাইভ করা", "ধাপ ৩: ডেলিভারি ও ব্যবসার কাজ"];
+        
+        categories.forEach(cat => {
+            const catTasks = tasks.filter(t => t.category === cat);
+            if (catTasks.length > 0) {
+                let html = `<div class="phase"><h2>${cat}</h2>`;
+                catTasks.forEach(task => {
+                    html += `
+                        <div class="task-row ${task.done ? 'completed' : ''}">
+                            <div class="task-left">
+                                <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${task.id})">
+                                <span class="task-text">${task.text}</span>
+                            </div>
+                            <div class="task-actions">
+                                <button class="action-btn edit" onclick="editTask(${task.id})">✏️ এডিট</button>
+                                <button class="action-btn delete" onclick="deleteTask(${task.id})">🗑️</button>
+                            </div>
+                        </div>`;
+                });
+                html += `</div>`;
+                container.innerHTML += html;
+            }
+        });
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const progressBar = document.getElementById("progressBar");
+        if (tasks.length === 0) { progressBar.style.width = "0%"; progressBar.innerText = "কোনো কাজ নেই"; return; }
+        const completed = tasks.filter(t => t.done).length;
+        const percent = Math.round((completed / tasks.length) * 100);
+        progressBar.style.width = percent + "%";
+        progressBar.innerText = `${percent}% সম্পন্ন (${completed}/${tasks.length})`;
+    }
+
+    function addNewTask(e) {
+        e.preventDefault();
+        const category = document.getElementById("taskCategory").value;
+        const input = document.getElementById("newTaskInput");
+        if (!input.value.trim()) return;
+        tasks.push({ id: Date.now(), category: category, text: input.value.trim(), done: false });
+        input.value = "";
+        saveAndRender();
+    }
+
+    function toggleTask(id) {
+        tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+        saveAndRender();
+    }
+
+    function editTask(id) {
+        const task = tasks.find(t => t.id === id);
+        const newText = prompt("কাজের বিবরণ এডিট করুন:", task.text);
+        if (newText !== null && newText.trim() !== "") { task.text = newText.trim(); saveAndRender(); }
+    }
+
+    function deleteTask(id) {
+        if (confirm("এই কাজটি তালিকা থেকে মুছে ফেলবেন?")) { tasks = tasks.filter(t => t.id !== id); saveAndRender(); }
+    }
+
+    function resetTasks() {
+        if (confirm("সব পরিবর্তন মুছে আগের তালিকায় ফিরে যাবেন?")) { tasks = [...defaultTasks]; saveAndRender(); }
+    }
+
+    renderTasks();
+</script>
+</body>
+</html>
