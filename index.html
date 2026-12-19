@@ -1,0 +1,167 @@
+# Avijit-Surmandir2
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVIJIT SURMANDIR | অভিজিৎ সুরমন্দির - ভারতীয় শাস্ত্রীয় বাদ্যযন্ত্র</title>
+    
+    <!-- ব্রাউজার ট্যাব ও Google সার্চের গোল লোগো -->
+    <link rel="icon" type="image/png" sizes="512x512" href="logo.png">
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- ফন্ট, অ্যানিমেশন ও আইকন -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link href="https://unpkg.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ব্যাকগ্রাউন্ডে ভাসমান গানের চিহ্ন -->
+    <div class="music-flow-bg">
+        <span>♪</span><span>♫</span><span>♬</span><span>♩</span><span>𝄞</span>
+        <span>♪</span><span>♫</span><span>♬</span><span>♩</span><span>𝄞</span>
+    </div>
+
+    <!-- নেভিগেশন বার (গোল লোগোসহ) -->
+    <header class="navbar">
+        <div class="brand-box">
+            <img src="logo.png" alt="Avijit Surmandir Logo" class="nav-logo">
+            <div class="logo-text">
+                <span class="gold-title">AVIJIT SURMANDIR™</span>
+                <small>অভিজিৎ সুরমন্দির • উলুবেড়িয়া, হাওড়া</small>
+            </div>
+        </div>
+        <nav>
+            <a href="#home" class="touch-anim">হোম</a>
+            <a href="#products" class="touch-anim">বাদ্যযন্ত্রসমূহ</a>
+            <a href="#trust" class="touch-anim">আমাদের ভরসা</a>
+            <a href="#custom" class="touch-anim">কাস্টম অর্ডার</a>
+            <a href="#contact" class="touch-anim">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <!-- হিরো সেকশন (আপনার ছবিযুক্ত প্রধান ব্যানার) -->
+    <section id="home" class="hero">
+        <div class="hero-container" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="verified-badge" data-aos="fade-down" data-aos-delay="200">
+                <i class="fa-solid fa-award"></i> সরাসরি কারিগরের ওয়ার্কশপ থেকে সারা ভারতে ডেলিভারি
+            </div>
+            
+            <div class="banner-frame touch-anim">
+                <img src="banner.jpg" alt="Avijit Surmandir - Tradition in Every Note" class="hero-banner-img">
+            </div>
+
+            <p class="tagline-bn" data-aos="fade-up" data-aos-delay="300">
+                "Tradition in Every Note..." — হাওড়ার উলুবেড়িয়া (দাদপুর)-এর ঐতিহ্যবাহী কারিগরি দক্ষতায় তৈরি প্রিমিয়াম শাস্ত্রীয় বাদ্যযন্ত্র।
+            </p>
+
+            <div class="hero-btns" data-aos="fade-up" data-aos-delay="450">
+                <a href="#products" class="btn-gold touch-anim">
+                    <i class="fa-solid fa-guitar"></i> ১০টি বাদ্যযন্ত্র দেখুন
+                </a>
+                <a href="https://whatsapp.com" target="_blank" class="btn-whatsapp-hero touch-anim">
+                    <i class="fa-brands fa-whatsapp"></i> সরাসরি WhatsApp করুন
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ১০টি বাদ্যযন্ত্রের সেকশন -->
+    <section id="products" class="products-section">
+        <div class="section-header" data-aos="fade-up">
+            <h2 class="gold-heading">আমাদের তৈরি বাদ্যযন্ত্রসমূহ</h2>
+            <p>কোনো মধ্যস্বত্বভোগী ছাড়াই সরাসরি কারিগরের কাছ থেকে সংগ্রহ করুন</p>
+        </div>
+        
+        <div class="filter-buttons" data-aos="fade-up" data-aos-delay="100">
+            <button class="filter-btn active touch-anim" onclick="filterProducts('all', this)">সবগুলো (১০)</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('sitar', this)">সেতার</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('tanpura', this)">তানপুরা</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('sarod', this)">সরোদ</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('esraj', this)">এস্রাজ</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('sarangi', this)">সারেঙ্গী</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('dilruba', this)">দিলরুবা</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('rabab', this)">রাবাব</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('ektara', this)">একতারা</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('dotara', this)">দোতারা</button>
+            <button class="filter-btn touch-anim" onclick="filterProducts('surbahar', this)">সুরবাহার</button>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- ট্রাস্ট ও বিশ্বাসযোগ্যতা সেকশন -->
+    <section id="trust" class="trust-section">
+        <h2 class="gold-heading" data-aos="fade-up">কেন সারা ভারতের শিল্পীরা আমাদের ভরসা করেন?</h2>
+        <p class="section-sub" data-aos="fade-up">অর্ডার করার আগে প্রতিটি যন্ত্র ভিডিও কলে দেখে ও সুর শুনে নেওয়ার সম্পূর্ণ সুবিধা</p>
+        
+        <div class="trust-grid">
+            <div class="trust-card touch-anim" data-aos="fade-up" data-aos-delay="100">
+                <div class="trust-icon"><i class="fa-solid fa-video"></i></div>
+                <h3>লাইভ ভিডিও কল সাউন্ড টেস্ট</h3>
+                <p>অর্ডার কনফার্ম করার আগে WhatsApp ভিডিও কলে বা রেকর্ডেড ভিডিওতে আপনার যন্ত্রটির সুর ও ফিনিশিং নিজ চোখে দেখে নেবেন।</p>
+            </div>
+            <div class="trust-card touch-anim" data-aos="fade-up" data-aos-delay="200">
+                <div class="trust-icon"><i class="fa-solid fa-hammer"></i></div>
+                <h3>১০০% সিজন্ড তুন ও সেগুন কাঠ</h3>
+                <p>গ্রাম - দাদপুর, উলুবেড়িয়া (হাওড়া)-তে আমাদের নিজস্ব ওয়ার্কশপে দীর্ঘদিন সিজনিং করা খাঁটি কাঠ দিয়ে প্রতিটি যন্ত্র তৈরি।</p>
+            </div>
+            <div class="trust-card touch-anim" data-aos="fade-up" data-aos-delay="300">
+                <div class="trust-icon"><i class="fa-solid fa-box-open"></i></div>
+                <h3>মজবুত কাঠের বক্সে ডেলিভারি</h3>
+                <p>ভিনরাজ্যে পাঠানোর সময় তার ঢিলে করে বাবল র‍্যাপ, ফোম ও শক্ত প্লাইউড বক্সে প্যাক করা হয়, যাতে এক বিন্দুও ক্ষতি না হয়।</p>
+            </div>
+            <div class="trust-card touch-anim" data-aos="fade-up" data-aos-delay="400">
+                <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+                <h3>সরাসরি কারিগরের সাপোর্ট</h3>
+                <p>যন্ত্র হাতে পাওয়ার পর টিউনিং, তার বদলানো বা যেকোনো রক্ষণাবেক্ষণের জন্য সরাসরি কারিগরের সাথে কথা বলতে পারবেন।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- কাস্টম অর্ডার ফর্ম -->
+    <section id="custom" class="custom-section">
+        <div class="custom-box" data-aos="zoom-in">
+            <h2 class="gold-heading">নিজের পছন্দমতো বাদ্যযন্ত্র তৈরি করুন</h2>
+            <p>আপনার পছন্দের কাঠ, মাপ বা কারুকাজের কথা নিচে লিখুন—সরাসরি আমাদের WhatsApp-এ অর্ডার রিকোয়েস্ট চলে যাবে।</p>
+            <form id="customOrderForm" onsubmit="sendCustomOrder(event)">
+                <input type="text" id="custName" placeholder="আপনার পুরো নাম" required>
+                <input type="tel" id="custPhone" placeholder="আপনার ফোন / WhatsApp নম্বর" required>
+                <input type="text" id="custCity" placeholder="আপনার শহর ও রাজ্য (যেমন: কলকাতা, দিল্লি, মুম্বাই)" required>
+                <select id="custInstrument" required>
+                    <option value="">কোন বাদ্যযন্ত্রটি তৈরি করতে চান? বেছে নিন...</option>
+                    <option value="সেতার (Sitar)">সেতার (Sitar)</option>
+                    <option value="তানপুরা (Tanpura)">তানপুরা (Tanpura)</option>
+                    <option value="সরোদ (Sarod)">সরোদ (Sarod)</option>
+                    <option value="এস্রাজ (Esraj)">এস্রাজ (Esraj)</option>
+                    <option value="সারেঙ্গী (Sarangi)">সারেঙ্গী (Sarangi)</option>
+                    <option value="দিলরুবা (Dilruba)">দিলরুবা (Dilruba)</option>
+                    <option value="রাবাব (Rabab)">রাবাব (Rabab)</option>
+                    <option value="একতারা (Ektara)">একতারা (Ektara)</option>
+                    <option value="দোতারা (Dotara)">দোতারা (Dotara)</option>
+                    <option value="সুরবাহার (Surbahar)">সুরবাহার (Surbahar)</option>
+                </select>
+                <textarea id="custDetails" rows="3" placeholder="বিশেষ কোনো চাহিদা থাকলে লিখুন (যেমন: কাঠের ধরন, কারুকাজ বা বাজেট)..."></textarea>
+                <button type="submit" class="btn-gold touch-anim"><i class="fa-brands fa-whatsapp"></i> WhatsApp-এ অর্ডার রিকোয়েস্ট পাঠান</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- সোশ্যাল মিডিয়া ও সরাসরি যোগাযোগ -->
+    <section id="contact" class="social-connect-section">
+        <div class="connect-container" data-aos="fade-up">
+            <h2 class="gold-heading">আমাদের সাথে যুক্ত থাকুন</h2>
+            <p>নতুন বাদ্যযন্ত্র তৈরির ভিডিও ও সাউন্ড ডেমো দেখতে আমাদের Facebook এবং Instagram পেজ ফলো করুন</p>
+            
+            <div class="social-buttons-grid">
+                <a id="fbLink" href="https://facebook.com" target="_blank" class="social-card fb-card touch-anim">
+                    <i class="fa-brands fa-facebook"></i>
+                    <div>
+                        <h4>Facebook পেজ</h4>
+                        <span>ভিডিও ও আপডেট দেখুন</span>
+                    </div>
+                </a>
+                
