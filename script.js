@@ -1,16 +1,19 @@
+---
 
+#### ৩. `script.js` (বক্সের উপরের ডান কোণে থাকা Copy বাটনে চাপুন)
+```javascript
 AOS.init({
     once: true,
     duration: 750
 });
 
 const WHATSAPP_NUMBER = "919123616933"; 
-const FACEBOOK_PAGE_URL = "https://facebook.com";
-const INSTAGRAM_PAGE_URL = "https://instagram.com";
+const FACEBOOK_PAGE_URL = "https://www.facebook.com/share/1DrKqhgQYq/";
+const INSTAGRAM_PAGE_URL = "https://www.instagram.com/";
 
 if(document.getElementById("fbLink")) document.getElementById("fbLink").href = FACEBOOK_PAGE_URL;
 if(document.getElementById("igLink")) document.getElementById("igLink").href = INSTAGRAM_PAGE_URL;
-if(document.getElementById("waDirectLink")) document.getElementById("waDirectLink").href = `https://whatsapp.com{WHATSAPP_NUMBER}`;
+if(document.getElementById("waDirectLink")) document.getElementById("waDirectLink").href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}`;
 
 const products = [
     {
@@ -19,7 +22,7 @@ const products = [
         category: "sitar",
         categoryName: "সেতার",
         wood: "সিজন্ড তুন ও সেগুন কাঠ ও তুম্বা, সূক্ষ্ম কারুকাজযুক্ত",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Sitar3.jpg/600px-Sitar3.jpg"
     },
     {
         id: 2,
@@ -27,7 +30,7 @@ const products = [
         category: "tanpura",
         categoryName: "তানপুরা",
         wood: "খাঁটি সিজন্ড তুন কাঠ, গভীর ও দীর্ঘস্থায়ী সুরের জন্য তৈরি",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Male_vocal_Tanpura%2C_Miraj_1963.JPG/600px-Male_vocal_Tanpura%2C_Miraj_1963.JPG"
     },
     {
         id: 3,
@@ -35,7 +38,7 @@ const products = [
         category: "sarod",
         categoryName: "সরোদ",
         wood: "এক খণ্ড তুন কাঠ, স্টিল প্লেট ও চামড়ার ছাউনি",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Sarod_001.jpg/500px-Sarod_001.jpg"
     },
     {
         id: 4,
@@ -43,7 +46,7 @@ const products = [
         category: "esraj",
         categoryName: "এস্রাজ",
         wood: "সিজন্ড তুন কাঠের নিখুঁত কাজ ও মধুর সুরযুক্ত প্রফেশনাল এস্রাজ",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Esraj_musical_instrument.jpg/600px-Esraj_musical_instrument.jpg"
     },
     {
         id: 5,
@@ -51,7 +54,7 @@ const products = [
         category: "sarangi",
         categoryName: "সারেঙ্গী",
         wood: "সিজন্ড তুন কাঠ ও তরফদার তারযুক্ত প্রফেশনাল মডেল",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sarangi_Instrument_01.jpg/600px-Sarangi_Instrument_01.jpg"
     },
     {
         id: 6,
@@ -59,7 +62,7 @@ const products = [
         category: "dilruba",
         categoryName: "দিলরুবা",
         wood: "উন্নতমানের সেগুন ও তুন কাঠ এবং নিখুঁত ফ্রেট সেটিং",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Dilruba_detail.jpg/600px-Dilruba_detail.jpg"
     },
     {
         id: 7,
@@ -67,7 +70,7 @@ const products = [
         category: "rabab",
         categoryName: "রাবাব",
         wood: "খাঁটি তুন কাঠের খোদাই করা বডি ও গভীর সুর",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Rabab_ca._1885_Indian_%28north%29%2C_Metropolitan_Museum_of_Art.jpg/600px-Rabab_ca._1885_Indian_%28north%29%2C_Metropolitan_Museum_of_Art.jpg"
     },
     {
         id: 8,
@@ -75,7 +78,7 @@ const products = [
         category: "ektara",
         categoryName: "একতারা",
         wood: "লাউয়ের খোল, পাকা বাঁশ ও চামড়ার তৈরি ঐতিহ্যবাহী একতারা",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Ektara_.jpg/600px-Ektara_.jpg"
     },
     {
         id: 9,
@@ -83,7 +86,7 @@ const products = [
         category: "dotara",
         categoryName: "দোতারা",
         wood: "খাঁটি নিম ও তুন কাঠের তৈরি প্রফেশনাল দোতারা",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bangladesh_dotara.JPG/600px-Bangladesh_dotara.JPG"
     },
     {
         id: 10,
@@ -91,7 +94,7 @@ const products = [
         category: "surbahar",
         categoryName: "সুরবাহার",
         wood: "গভীর গমক ও মীড়ের জন্য বড় তুম্বা ও সেগুন কাঠের তৈরি",
-        image: "https://wikimedia.org"
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Sitar_%28lute._North_India._before_1963%29%2C_Surbahar_%28lute._Mumbai%2C_India._before_1963%29_-_MIM_Brussels_%282018-05-26_10.41.32_by_Miguel_Discart_%40Flickr_32451724918%29.jpg/640px-Sitar_%28lute._North_India._before_1963%29%2C_Surbahar_%28lute._Mumbai%2C_India._before_1963%29_-_MIM_Brussels_%282018-05-26_10.41.32_by_Miguel_Discart_%40Flickr_32451724918%29.jpg"
     }
 ];
 
@@ -101,12 +104,12 @@ function displayProducts(items) {
     productGrid.innerHTML = "";
     items.forEach((item, index) => {
         const message = encodeURIComponent(`নমস্কার Avijit Surmandir! আমি "${item.name}" সম্পর্কে বিস্তারিত জানতে, দাম জিজ্ঞাসা করতে এবং সাউন্ড ভিডিও দেখতে চাই।`);
-        const whatsappUrl = `https://whatsapp.com{WHATSAPP_NUMBER}&text=${message}`;
+        const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${message}`;
 
         const card = `
             <div class="product-card touch-anim" data-aos="fade-up" data-aos-delay="${index * 60}">
                 <div class="img-wrapper">
-                    <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.src='https://placehold.co{encodeURIComponent(item.categoryName)}';">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.onerror=null; this.src='https://placehold.co/600x400/2b110c/ffd700?text=${encodeURIComponent(item.categoryName)}';">
                 </div>
                 <div class="product-info">
                     <span class="category-tag">${item.categoryName}</span>
@@ -143,7 +146,7 @@ function sendCustomOrder(event) {
     const details = document.getElementById("custDetails").value;
 
     const text = `নমস্কার Avijit Surmandir! আমি একটি কাস্টম বাদ্যযন্ত্র অর্ডার করতে চাই:\n\n• নাম: ${name}\n• ফোন: ${phone}\n• শহর/রাজ্য: ${city}\n• বাদ্যযন্ত্র: ${instrument}\n• বিবরণ: ${details}`;
-    const url = `https://whatsapp.com{WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
+    const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(text)}`;
     window.location.href = url;
 }
 
